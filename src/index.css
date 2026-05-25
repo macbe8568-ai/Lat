@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Manrope:wght@200;300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Instrument Serif", serif;
+  --font-sans: "Manrope", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --color-base: #F5F5F0;
+  --color-panel: #FFFFFF;
+  --color-surface: #EAEAE5;
+  --color-line: #D1D1CB;
+  
+  --color-txt-primary: #1A1918;
+  --color-txt-secondary: #5C5855;
+  --color-txt-muted: #9CA3AF;
+  
+  --color-accent: #6B5D52;
+}
+
+@layer base {
+  body {
+    @apply bg-base text-txt-primary font-sans antialiased selection:bg-accent selection:text-white;
+  }
+}
+
+@layer components {
+  /* 3D Styles */
+  .perspective-container {
+    perspective: 1200px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .translate-z-5 { transform: translateZ(20px); }
+  .translate-z-12 { transform: translateZ(48px); }
+  .translate-z-16 { transform: translateZ(64px); }
+  .translate-z-20 { transform: translateZ(80px); }
+  .translate-z-24 { transform: translateZ(100px); }
+  .-translate-z-12 { transform: translateZ(-48px); }
+  .-translate-z-20 { transform: translateZ(-80px); }
+  .-translate-z-24 { transform: translateZ(-100px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotateX(0deg); }
+  50% { transform: translateY(-20px) rotateX(2deg); }
+}
+
+.animate-float-slow {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 8s ease-in-out 4s infinite;
+}
+
+.animate-spin-slow {
+  animation: spin 20s linear infinite;
+}
